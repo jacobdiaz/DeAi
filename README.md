@@ -4,9 +4,7 @@ You asked ChatGPT to write something. It came back sounding like this:
 
 > In today's rapidly evolving digital landscape, this groundbreaking tool serves as a testament to the transformative power of AI, nestled at the intersection of innovation and creativity. Let's dive in!
 
-You know it's AI. Your readers know it's AI. Your boss knows it's AI.
-
-**DeAI fixes that.** It's a skill for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that scans your text for 39 known AI writing patterns and rewrites it to sound like a person actually wrote it.
+Everyone can tell. DeAI is a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that catches 39 documented AI writing patterns and rewrites text so it doesn't read like a chatbot wrote it.
 
 ---
 
@@ -22,27 +20,21 @@ You know it's AI. Your readers know it's AI. Your boss knows it's AI.
 >
 > They're great at boilerplate: config files, test scaffolding, repetitive refactors. They're also great at sounding right while being wrong. I've accepted suggestions that compiled, passed lint, and still missed the point because I stopped paying attention.
 
-Same ideas. Sounds like a human wrote it.
+Same meaning, fewer tells.
 
 ---
 
-## Setup (takes about 30 seconds)
+## Setup
 
-You need [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed. If you already have it, you're one command away.
-
-**Open your terminal and paste this:**
+You need [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed.
 
 ```bash
 git clone https://github.com/jacobdiaz/DeAi.git ~/.claude/skills/deai
 ```
 
-That's it. You're done.
+Claude Code picks up skills from `~/.claude/skills/` automatically. Next time you open it, `/deai` will be there.
 
-> **What just happened?** Claude Code looks for skills in `~/.claude/skills/`. That command downloaded DeAI directly into the right folder. Next time you open Claude Code, it'll be available.
-
-### Updating later
-
-When there's a new version, just pull the latest:
+To update later:
 
 ```bash
 cd ~/.claude/skills/deai && git pull
@@ -50,9 +42,9 @@ cd ~/.claude/skills/deai && git pull
 
 ---
 
-## How to use it
+## Usage
 
-Open Claude Code and type:
+In Claude Code:
 
 ```
 /deai
@@ -60,27 +52,25 @@ Open Claude Code and type:
 [paste your text here]
 ```
 
-DeAI will scan for AI patterns, rewrite the text, do a self-critique pass ("what still sounds AI?"), then give you a final clean version.
+It scans for patterns, rewrites, runs a self-critique ("what still sounds AI?"), then gives you a cleaned version.
 
-### Three modes
+### Modes
 
-Pick how aggressive you want the rewrite to be:
+| Command | What it does | Good for |
+|---------|-------------|----------|
+| `/deai` | Full rewrite with two-pass audit | Most AI-generated text |
+| `/deai light` | Fixes obvious AI words and filler, keeps your structure | Text that's almost there |
+| `/deai heavy` | Tears it down and rebuilds with actual voice | Text that says nothing in many words |
 
-| | Command | What it does | Use when... |
-|-|---------|-------------|-------------|
-| **Light** | `/deai light` | Quick fix -- removes the obvious AI words and filler, keeps your structure | Your text is 90% there, just has some tells |
-| **Standard** | `/deai` | Full rewrite with a two-pass audit | The default. Handles most AI-generated text |
-| **Heavy** | `/deai heavy` | Tears it down and rebuilds it with actual voice and personality | It reads like a press release about nothing |
+### Files
 
-### Works on files too
-
-Instead of pasting text, point it at a file:
+Point it at a file instead of pasting:
 
 ```
 /deai my-blog-post.md
 ```
 
-Or a whole folder of docs:
+Or a directory:
 
 ```
 /deai content/**/*.md
@@ -90,43 +80,41 @@ Or a whole folder of docs:
 
 ## What it catches
 
-DeAI detects 39 patterns across six categories. Here are the ones you'll see most often:
+39 patterns across six categories.
 
-### The classics (everyone knows these)
+### The obvious ones
 
-| Pattern | You've seen this | Fix |
-|---------|-----------------|-----|
-| **AI vocabulary** | "Additionally... delve... testament... landscape" | Use normal words |
-| **Promotional fluff** | "nestled in the breathtaking region" | Say what it is, plainly |
-| **Chatbot leftovers** | "I hope this helps! Let me know if..." | Delete entirely |
-| **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
-| **Sycophancy** | "Great question! You're absolutely right!" | Just answer the question |
+| Pattern | Example | Fix |
+|---------|---------|-----|
+| AI vocabulary | "Additionally... delve... testament... landscape" | Normal words |
+| Promotional fluff | "nestled in the breathtaking region" | Say what it is |
+| Chatbot leftovers | "I hope this helps! Let me know if..." | Delete |
+| Filler phrases | "In order to", "Due to the fact that" | "To", "Because" |
+| Sycophancy | "Great question! You're absolutely right!" | Just answer |
 
-### The sneaky ones (most people miss these)
+### The ones people miss
 
-| Pattern | You've seen this | Why it's a tell |
-|---------|-----------------|----------------|
-| **"Let's" constructions** | "Let's dive in", "Let's explore this" | Nobody writes "let's" in a blog post |
-| **Sentence-initial adverbs** | "Interestingly,", "Notably,", "Ultimately," | Sounds like a book report |
-| **"In today's world" openers** | "In today's rapidly evolving landscape..." | Empty throat-clearing |
-| **Colon-heavy openers** | "Here's the thing:", "The reality is:" | One is fine. Three is AI |
-| **Mirror conclusions** | Closing paragraph restates the intro | Real writers end with something new |
-| **Hook questions** | "Have you ever wondered...?" | Rhetorical engagement bait |
-| **Modern AI vocab** | "nuanced", "robust", "leverage", "ecosystem" | The new generation of tells |
+| Pattern | Example | Why it's a tell |
+|---------|---------|----------------|
+| "Let's" constructions | "Let's dive in", "Let's explore this" | Nobody writes "let's" in published text |
+| Sentence-initial adverbs | "Interestingly,", "Notably," | Sounds like a book report |
+| "In today's world" openers | "In today's rapidly evolving landscape..." | Empty throat-clearing |
+| Colon-heavy openers | "Here's the thing:", "The reality is:" | One is fine, three is a tell |
+| Mirror conclusions | Closing paragraph restates the intro | Real endings add something |
+| Hook questions | "Have you ever wondered...?" | Rhetorical engagement bait |
+| Modern AI vocab | "nuanced", "robust", "leverage", "ecosystem" | Next-generation tells |
 
-### Document-level tells (survive even when sentences are clean)
+### Document-level patterns
 
-| Pattern | What it looks like |
-|---------|--------------------|
-| **Uniform paragraph length** | Every paragraph is 3-5 sentences. No short ones, no long ones. |
-| **Formulaic transitions** | "Moving on to...", "Turning our attention to...", "With that in mind..." |
-| **Symmetric arguments** | Every pro gets exactly one con. Perfectly balanced. Unnaturally balanced. |
-| **Summary paragraphs** | A paragraph near the end that recaps everything you just read |
+These survive even when individual sentences are clean:
 
-### All 39 patterns
+- Uniform paragraph length -- every paragraph is 3-5 sentences, no variation
+- Formulaic transitions -- "Moving on to...", "Turning our attention to..."
+- Symmetric arguments -- every pro gets exactly one con, unnaturally balanced
+- Summary paragraphs -- a recap of everything the reader just read
 
 <details>
-<summary>Click to see the full list</summary>
+<summary>Full list of all 39</summary>
 
 **Content (1-6):** Significance inflation, notability name-dropping, superficial -ing analyses, promotional language, vague attributions, formulaic challenges
 
@@ -146,44 +134,38 @@ DeAI detects 39 patterns across six categories. Here are the ones you'll see mos
 
 ---
 
-## It adapts to what you're writing
+## Register awareness
 
-A blog post and a research paper need different kinds of editing. DeAI detects the genre and adjusts:
+A blog post and a research paper need different editing. DeAI detects the genre:
 
-| If your text is a... | DeAI will... |
-|---------------------|-------------|
-| Blog post or essay | Rewrite aggressively, add personality and voice |
-| Formal report | Strip the fluff but keep the professional structure |
-| Academic paper | Preserve conventions, just remove the AI tells |
-| Technical docs | Keep the domain terms, kill the filler |
-| Email | Cut the sycophancy, get to the point |
-| Marketing copy | Keep the persuasion, lose the empty superlatives |
+- Blog/essay -- aggressive rewrite, adds personality
+- Formal report -- strips fluff, keeps professional structure
+- Academic paper -- preserves conventions, removes AI tells only
+- Technical docs -- keeps domain terms, kills filler
+- Email -- cuts sycophancy, gets to the point
+- Marketing -- keeps persuasion, loses empty superlatives
 
-It also won't dumb down technical terms that are used correctly. "Robust" in an engineering spec means something specific -- DeAI won't touch it. "Robust" as vague praise in a blog post? Gone.
+It won't touch technical terms used correctly. "Robust" in an engineering spec means something specific and stays. "Robust" as vague praise in a blog post goes.
 
 ---
 
-## How it works under the hood
+## How it works
 
-DeAI runs a two-pass process:
+Two-pass process. First pass rewrites the text, fixing detected patterns. Then a self-critique step asks "what still sounds AI-generated?" and flags remaining tells. Second pass fixes whatever the critique found.
 
-1. **First pass** -- Rewrites the text, fixing all detected patterns
-2. **Self-critique** -- Asks "what still makes this sound AI-generated?" and identifies remaining tells
-3. **Second pass** -- Fixes whatever the critique found
-
-This catches things that a single pass would miss. The first rewrite often introduces its own subtle AI patterns (because Claude is, after all, an AI doing the rewriting). The second pass cleans those up.
+The first rewrite often introduces its own subtle patterns (Claude is still an AI doing the rewriting). The second pass catches those.
 
 ---
 
-## Where the patterns come from
+## Pattern sources
 
-The first 24 patterns come from [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) page, maintained by [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). These are based on thousands of real instances of AI text found and documented by Wikipedia editors.
+Patterns 1-24 come from [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) -- based on thousands of real instances documented by Wikipedia editors.
 
-Patterns 25-39 are based on observations of modern LLM outputs (Claude, GPT-4, Gemini) from 2024 onward, as the models developed new tells that the original Wikipedia list doesn't cover yet.
+Patterns 25-39 cover tells from Claude, GPT-4, and Gemini outputs observed from 2024 onward that the Wikipedia list doesn't include yet.
 
 ---
 
-## Version history
+## Versions
 
 - **3.0.0** -- Register detection, 3 calibration modes, 15 new modern LLM patterns, structural pattern detection, technical content preservation, file/batch processing
 - **2.2.0** -- Forked from humanizer. Added two-pass audit system
