@@ -1,10 +1,6 @@
 # DeAI
 
-You asked ChatGPT to write something. It came back sounding like this:
-
-> In today's rapidly evolving digital landscape, this groundbreaking tool serves as a testament to the transformative power of AI, nestled at the intersection of innovation and creativity. Let's dive in!
-
-Everyone can tell. DeAI is a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that catches 39 documented AI writing patterns and rewrites text so it doesn't read like a chatbot wrote it.
+> DeAI is a [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that catches 39 documented AI writing patterns and rewrites text so it doesn't read like a chatbot wrote it. 
 
 ---
 
@@ -168,7 +164,6 @@ Patterns 25-39 cover tells from Claude, GPT-4, and Gemini outputs observed from 
 ## Versions
 
 - **3.0.0** -- Register detection, 3 calibration modes, 15 new modern LLM patterns, structural pattern detection, technical content preservation, file/batch processing
-- **2.2.0** -- Forked from humanizer. Added two-pass audit system
 
 ## License
 
