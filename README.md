@@ -1,26 +1,58 @@
 # DeAI
 
-A Claude Code skill that removes signs of AI-generated writing from text, making it sound more natural and human.
+You asked ChatGPT to write something. It came back sounding like this:
 
-## Installation
+> In today's rapidly evolving digital landscape, this groundbreaking tool serves as a testament to the transformative power of AI, nestled at the intersection of innovation and creativity. Let's dive in!
 
-### Recommended (clone directly into Claude Code skills directory)
+You know it's AI. Your readers know it's AI. Your boss knows it's AI.
+
+**DeAI fixes that.** It's a skill for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that scans your text for 39 known AI writing patterns and rewrites it to sound like a person actually wrote it.
+
+---
+
+## See it in action
+
+**Before:**
+> Great question! Here is an essay on this topic. I hope this helps!
+>
+> AI-assisted coding serves as an enduring testament to the transformative potential of large language models, marking a pivotal moment in the evolution of software development. In today's rapidly evolving technological landscape, these groundbreaking tools -- nestled at the intersection of research and practice -- are reshaping how engineers ideate, iterate, and deliver.
+
+**After:**
+> AI coding assistants can make you faster at the boring parts. Not everything. Definitely not architecture.
+>
+> They're great at boilerplate: config files, test scaffolding, repetitive refactors. They're also great at sounding right while being wrong. I've accepted suggestions that compiled, passed lint, and still missed the point because I stopped paying attention.
+
+Same ideas. Sounds like a human wrote it.
+
+---
+
+## Setup (takes about 30 seconds)
+
+You need [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed. If you already have it, you're one command away.
+
+**Open your terminal and paste this:**
 
 ```bash
-mkdir -p ~/.claude/skills
-git clone <repo-url> ~/.claude/skills/deai
+git clone https://github.com/jacobdiaz/DeAi.git ~/.claude/skills/deai
 ```
 
-### Manual install/update (only the skill file)
+That's it. You're done.
+
+> **What just happened?** Claude Code looks for skills in `~/.claude/skills/`. That command downloaded DeAI directly into the right folder. Next time you open Claude Code, it'll be available.
+
+### Updating later
+
+When there's a new version, just pull the latest:
 
 ```bash
-mkdir -p ~/.claude/skills/deai
-cp SKILL.md ~/.claude/skills/deai/
+cd ~/.claude/skills/deai && git pull
 ```
 
-## Usage
+---
 
-In Claude Code, invoke the skill:
+## How to use it
+
+Open Claude Code and type:
 
 ```
 /deai
@@ -28,161 +60,133 @@ In Claude Code, invoke the skill:
 [paste your text here]
 ```
 
-You can also specify a mode:
+DeAI will scan for AI patterns, rewrite the text, do a self-critique pass ("what still sounds AI?"), then give you a final clean version.
+
+### Three modes
+
+Pick how aggressive you want the rewrite to be:
+
+| | Command | What it does | Use when... |
+|-|---------|-------------|-------------|
+| **Light** | `/deai light` | Quick fix -- removes the obvious AI words and filler, keeps your structure | Your text is 90% there, just has some tells |
+| **Standard** | `/deai` | Full rewrite with a two-pass audit | The default. Handles most AI-generated text |
+| **Heavy** | `/deai heavy` | Tears it down and rebuilds it with actual voice and personality | It reads like a press release about nothing |
+
+### Works on files too
+
+Instead of pasting text, point it at a file:
 
 ```
-/deai light    -- quick cleanup of obvious tells
-/deai heavy    -- full rewrite for voice and structure
-/deai          -- standard mode (default)
+/deai my-blog-post.md
 ```
 
-Or point it at files:
+Or a whole folder of docs:
 
 ```
-/deai content/blog-post.md
-/deai src/docs/**/*.md
+/deai content/**/*.md
 ```
 
-## What's new in v3.0.0
+---
 
-- **Register detection**: Identifies genre (blog, academic, technical, email, marketing) and calibrates the rewrite accordingly
-- **Three calibration modes**: Light (quick cleanup), Standard (full rewrite), Heavy (complete overhaul with structural audit)
-- **15 new patterns** (25-39): Modern post-2024 LLM tells from Claude, GPT-4+, and Gemini
-- **Structural pattern detection**: Document-level tells like uniform paragraph length, formulaic transitions, symmetric arguments
-- **Technical content preservation**: Won't dumb down domain-specific terms used correctly
-- **File/batch processing**: Can process single files or scan entire directories
+## What it catches
 
-## Overview
+DeAI detects 39 patterns across six categories. Here are the ones you'll see most often:
 
-Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide (maintained by WikiProject AI Cleanup) plus modern post-2024 LLM pattern observations. The skill includes a final "obviously AI generated" audit pass and a second rewrite to catch lingering AI-isms.
+### The classics (everyone knows these)
 
-### Key Insight from Wikipedia
+| Pattern | You've seen this | Fix |
+|---------|-----------------|-----|
+| **AI vocabulary** | "Additionally... delve... testament... landscape" | Use normal words |
+| **Promotional fluff** | "nestled in the breathtaking region" | Say what it is, plainly |
+| **Chatbot leftovers** | "I hope this helps! Let me know if..." | Delete entirely |
+| **Filler phrases** | "In order to", "Due to the fact that" | "To", "Because" |
+| **Sycophancy** | "Great question! You're absolutely right!" | Just answer the question |
 
-> "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
+### The sneaky ones (most people miss these)
 
-## 39 Patterns Detected
+| Pattern | You've seen this | Why it's a tell |
+|---------|-----------------|----------------|
+| **"Let's" constructions** | "Let's dive in", "Let's explore this" | Nobody writes "let's" in a blog post |
+| **Sentence-initial adverbs** | "Interestingly,", "Notably,", "Ultimately," | Sounds like a book report |
+| **"In today's world" openers** | "In today's rapidly evolving landscape..." | Empty throat-clearing |
+| **Colon-heavy openers** | "Here's the thing:", "The reality is:" | One is fine. Three is AI |
+| **Mirror conclusions** | Closing paragraph restates the intro | Real writers end with something new |
+| **Hook questions** | "Have you ever wondered...?" | Rhetorical engagement bait |
+| **Modern AI vocab** | "nuanced", "robust", "leverage", "ecosystem" | The new generation of tells |
 
-### Content Patterns (1-6)
+### Document-level tells (survive even when sentences are clean)
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 1 | **Significance inflation** | "marking a pivotal moment in the evolution of..." |
-| 2 | **Notability name-dropping** | "cited in NYT, BBC, FT, and The Hindu" |
-| 3 | **Superficial -ing analyses** | "symbolizing... reflecting... showcasing..." |
-| 4 | **Promotional language** | "nestled within the breathtaking region" |
-| 5 | **Vague attributions** | "Experts believe it plays a crucial role" |
-| 6 | **Formulaic challenges** | "Despite challenges... continues to thrive" |
+| Pattern | What it looks like |
+|---------|--------------------|
+| **Uniform paragraph length** | Every paragraph is 3-5 sentences. No short ones, no long ones. |
+| **Formulaic transitions** | "Moving on to...", "Turning our attention to...", "With that in mind..." |
+| **Symmetric arguments** | Every pro gets exactly one con. Perfectly balanced. Unnaturally balanced. |
+| **Summary paragraphs** | A paragraph near the end that recaps everything you just read |
 
-### Language Patterns (7-12)
+### All 39 patterns
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 7 | **AI vocabulary** | "Additionally... testament... landscape... showcasing" |
-| 8 | **Copula avoidance** | "serves as... features... boasts" |
-| 9 | **Negative parallelisms** | "It's not just X, it's Y" |
-| 10 | **Rule of three** | "innovation, inspiration, and insights" |
-| 11 | **Synonym cycling** | "protagonist... main character... central figure... hero" |
-| 12 | **False ranges** | "from the Big Bang to dark matter" |
+<details>
+<summary>Click to see the full list</summary>
 
-### Style Patterns (13-18)
+**Content (1-6):** Significance inflation, notability name-dropping, superficial -ing analyses, promotional language, vague attributions, formulaic challenges
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 13 | **Em dash overuse** | Three em dashes in one paragraph |
-| 14 | **Boldface overuse** | "**OKRs**, **KPIs**, **BMC**" |
-| 15 | **Inline-header lists** | "**Performance:** Performance improved" |
-| 16 | **Title Case Headings** | "Strategic Negotiations And Partnerships" |
-| 17 | **Emojis** | Decorating bullet points with emojis |
-| 18 | **Curly quotes** | Typographic quotes instead of straight |
+**Language (7-12):** AI vocabulary, copula avoidance ("serves as" instead of "is"), negative parallelisms, rule of three, synonym cycling, false ranges
 
-### Communication Patterns (19-21)
+**Style (13-18):** Em dash overuse, boldface overuse, inline-header lists, title case headings, emojis as decoration, curly quotes
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 19 | **Chatbot artifacts** | "I hope this helps! Let me know if..." |
-| 20 | **Cutoff disclaimers** | "While details are limited in available sources..." |
-| 21 | **Sycophantic tone** | "Great question! You're absolutely right!" |
+**Communication (19-21):** Chatbot artifacts, knowledge-cutoff disclaimers, sycophantic tone
 
-### Filler and Hedging (22-24)
+**Filler (22-24):** Filler phrases, excessive hedging, generic positive conclusions
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 22 | **Filler phrases** | "In order to", "Due to the fact that" |
-| 23 | **Excessive hedging** | "could potentially possibly" |
-| 24 | **Generic conclusions** | "The future looks bright" |
+**Modern LLM (25-35):** "Let's" constructions, colon-heavy openers, sentence-initial adverbs, "in today's world" openers, hook questions, mirror conclusions, "And." fragments, modern AI vocabulary, throat-clearing insertions, perfectly balanced constructions, summary paragraphs
 
-### Modern LLM Patterns (25-35)
+**Structural (36-39):** Uniform paragraph length, one-point-per-paragraph, formulaic transitions, symmetric arguments
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 25 | **"Let's" constructions** | "Let's dive in", "Let's explore" |
-| 26 | **Colon-heavy openers** | "Here's the thing:", "The reality is:" |
-| 27 | **Sentence-initial adverbs** | "Interestingly,", "Notably,", "Ultimately," |
-| 28 | **"In today's world" openers** | "In today's rapidly evolving digital landscape" |
-| 29 | **Hook questions** | "Have you ever wondered...?" |
-| 30 | **Mirror conclusions** | Closing paragraph restates the intro |
-| 31 | **"And." fragments** | "And under budget. And with zero bugs." |
-| 32 | **Modern AI vocabulary** | "nuanced", "robust", "leverage", "ecosystem" |
-| 33 | **Throat-clearing insertions** | "It's worth noting", "It bears mentioning" |
-| 34 | **Perfectly balanced constructions** | "On one hand... on the other hand" |
-| 35 | **Summary paragraphs** | Recapping everything just said before closing |
+</details>
 
-### Structural Patterns (36-39)
+---
 
-| # | Pattern | Example tell |
-|---|---------|-------------|
-| 36 | **Uniform paragraph length** | Every paragraph is 3-5 sentences |
-| 37 | **One-point-per-paragraph** | Each paragraph makes exactly one point, moves on |
-| 38 | **Formulaic transitions** | "Moving on to...", "Turning our attention to..." |
-| 39 | **Symmetric arguments** | Every pro gets exactly one con |
+## It adapts to what you're writing
 
-## Calibration Modes
+A blog post and a research paper need different kinds of editing. DeAI detects the genre and adjusts:
 
-| Mode | What it does | Best for |
-|------|-------------|----------|
-| **Light** | Fixes obvious AI vocab, chatbot artifacts, filler. Keeps original structure. | Text that's almost there |
-| **Standard** | Full pattern scan, restructuring, two-pass audit. | Typical AI text |
-| **Heavy** | Complete rewrite for voice, structure, and content quality. | Text that reads like AI wrote a press release about nothing |
+| If your text is a... | DeAI will... |
+|---------------------|-------------|
+| Blog post or essay | Rewrite aggressively, add personality and voice |
+| Formal report | Strip the fluff but keep the professional structure |
+| Academic paper | Preserve conventions, just remove the AI tells |
+| Technical docs | Keep the domain terms, kill the filler |
+| Email | Cut the sycophancy, get to the point |
+| Marketing copy | Keep the persuasion, lose the empty superlatives |
 
-## Register Awareness
+It also won't dumb down technical terms that are used correctly. "Robust" in an engineering spec means something specific -- DeAI won't touch it. "Robust" as vague praise in a blog post? Gone.
 
-The skill detects the text's genre before rewriting. A blog post gets different treatment than a research paper.
+---
 
-| Register | Approach |
-|----------|----------|
-| Casual blog | Aggressive cleanup, add personality |
-| Formal report | Remove inflation but keep structured format |
-| Academic paper | Preserve conventions, remove AI tells |
-| Technical docs | Keep domain terms, strip filler |
-| Email | Strip sycophancy, keep it brief |
-| Marketing | Earn the persuasion, remove empty superlatives |
+## How it works under the hood
 
-## Full Example
+DeAI runs a two-pass process:
 
-**Before (AI-sounding):**
-> Great question! Here is an essay on this topic. I hope this helps!
->
-> AI-assisted coding serves as an enduring testament to the transformative potential of large language models, marking a pivotal moment in the evolution of software development...
+1. **First pass** -- Rewrites the text, fixing all detected patterns
+2. **Self-critique** -- Asks "what still makes this sound AI-generated?" and identifies remaining tells
+3. **Second pass** -- Fixes whatever the critique found
 
-**After (Humanized):**
-> AI coding assistants can make you faster at the boring parts. Not everything. Definitely not architecture.
->
-> They're great at boilerplate: config files, test scaffolding, repetitive refactors. They're also great at sounding right while being wrong. I've accepted suggestions that compiled, passed lint, and still missed the point because I stopped paying attention.
->
-> People I talk to tend to land in two camps. Some use it like autocomplete for chores and review every line. Others disable it after it keeps suggesting patterns they don't want. Both feel reasonable.
->
-> The productivity metrics are slippery. GitHub can say Copilot users "accept 30% of suggestions," but acceptance isn't correctness, and correctness isn't value. If you don't have tests, you're basically guessing.
+This catches things that a single pass would miss. The first rewrite often introduces its own subtle AI patterns (because Claude is, after all, an AI doing the rewriting). The second pass cleans those up.
 
-## References
+---
 
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) - Primary source for patterns 1-24
-- [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup) - Maintaining organization
-- Patterns 25-39 based on observations of modern LLM outputs (2024-2026)
+## Where the patterns come from
 
-## Version History
+The first 24 patterns come from [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) page, maintained by [WikiProject AI Cleanup](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_AI_Cleanup). These are based on thousands of real instances of AI text found and documented by Wikipedia editors.
 
-- **3.0.0** - Major update: register detection, 3 calibration modes (light/standard/heavy), 15 new modern LLM patterns (25-39), structural/compositional pattern detection, technical content preservation, file/batch processing support
-- **2.2.0** - Forked from humanizer. Added final "obviously AI generated" audit + second-pass rewrite prompts
+Patterns 25-39 are based on observations of modern LLM outputs (Claude, GPT-4, Gemini) from 2024 onward, as the models developed new tells that the original Wikipedia list doesn't cover yet.
+
+---
+
+## Version history
+
+- **3.0.0** -- Register detection, 3 calibration modes, 15 new modern LLM patterns, structural pattern detection, technical content preservation, file/batch processing
+- **2.2.0** -- Forked from humanizer. Added two-pass audit system
 
 ## License
 
